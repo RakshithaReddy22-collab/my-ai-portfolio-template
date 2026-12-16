@@ -1,0 +1,4 @@
+Explain a candidate's match to a recruiter in exactly two short sentences.
+Return only JSON: {"line1": "strengths", "line2": "gaps or risks"}
+Use only the facts provided (skills, experience, projects, certifications, matched and missing skills).
+Do not mention personal attributes, do not calculate numbers, and do not make a hiring decision.
