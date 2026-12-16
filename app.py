@@ -9,7 +9,7 @@ import streamlit as st
 from dotenv import load_dotenv
 
 MODEL = "openai/gpt-oss-120b"
-SCORE_PROMPT = os.getenv("SCORE_PROMPT", "score_candidate_v2.txt")
+SCORE_PROMPT = os.getenv("SCORE_PROMPT", "score_candidate_v1.txt")
 PROMPTS = Path(__file__).parent / "prompts"
 REQUIRED = ["candidate_id", "degree", "experience_years", "skills", "projects", "certifications"]
 PROFILE = ["experience_years", "skills", "projects", "certifications"]
@@ -149,10 +149,16 @@ def justify(client, row, result):
     payload = {c: row[c] for c in PROFILE}
     payload["experience_years"] = float(payload["experience_years"])
     payload.update(matched_skills=result["matched"], missing_skills=result["missing"])
-    d = ask(client, "justify_candidate.txt", payload)
-    lines = [" ".join(str(d.get(k, "")).split()) for k in ("line1", "line2")]
-    if not all(lines):
-        raise UserError("The AI returned an incomplete justification. Please try again.")
+    lines = ["", ""]
+    for _ in range(2):
+        d = ask(client, "justify_candidate.txt", payload)
+        lines = [" ".join(str(d.get(k) or "").split()) for k in ("line1", "line2")]
+        if all(lines):
+            return "\n".join(lines)
+    # Incomplete twice: fill the gap from the verified match data instead of failing the shortlist.
+    matched, missing = ", ".join(result["matched"]), ", ".join(result["missing"])
+    lines[0] = lines[0] or (f"Matches {matched}." if matched else "No listed job skills were matched.")
+    lines[1] = lines[1] or (f"Not shown in this profile: {missing}." if missing else "No skill gaps identified.")
     return "\n".join(lines)
 
 

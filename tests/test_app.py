@@ -59,3 +59,7 @@ def test_14_api_error():
 def test_15_two_line_justification():
     f = Fake({"line1": "Has Python.", "line2": "Lacks SQL."})
     assert app.justify(f, df().iloc[0], {"matched": [], "missing": []}).count("\n") == 1
+def test_16_incomplete_justification():
+    f = Fake({"line1": "Has Python."})
+    out = app.justify(f, df().iloc[0], {"matched": ["Python"], "missing": ["AWS"]})
+    assert out == "Has Python.\nNot shown in this profile: AWS." and len(f.calls) == 2

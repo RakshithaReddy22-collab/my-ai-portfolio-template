@@ -21,26 +21,30 @@ Run again with: `pip install pytest` then `python -m pytest tests/test_app.py -v
 | 13 | AI returns rating 999 | Clear "invalid rating" error | Pass |
 | 14 | Groq connection failure | Clear "could not connect" error | Pass |
 | 15 | Justification reply | Exactly 2 lines | Pass |
+| 16 | AI returns an incomplete justification | Retries once, then completes it from matched/missing skills | Pass |
 
 These verify the app's logic. They do not measure the live model's behaviour; that is section B.
 
-## B. Live tests with Groq (to be run with your key)
+## B. Live tests with Groq (run on 16 Dec 2026, openai/gpt-oss-120b, temperature 0)
 
-Run `python tests/live_check.py` and copy the real numbers below.
+Command: `python tests/live_check.py`
+JD: "Data engineer. Must know Python and SQL. Docker and AWS are a plus."
 
 ### Score stability: same candidate scored twice
 
-| Candidate | v1 run 1 | v1 run 2 | v2 run 1 | v2 run 2 |
-|---|---|---|---|---|
-| C001 | _pending_ | _pending_ | _pending_ | _pending_ |
-| C002 | _pending_ | _pending_ | _pending_ | _pending_ |
-| C003 | _pending_ | _pending_ | _pending_ | _pending_ |
-| C006 | _pending_ | _pending_ | _pending_ | _pending_ |
-| C011 | _pending_ | _pending_ | _pending_ | _pending_ |
+| Candidate | v1 run 1 | v1 run 2 | v1 diff | v2 run 1 | v2 run 2 | v2 diff |
+|---|---|---|---|---|---|---|
+| C001 | 83 | 83 | 0 | 88 | 88 | 0 |
+| C002 | 3 | 4 | 1 | 15 | 15 | 0 |
+| C003 | 71 | 71 | 0 | 72 | 72 | 0 |
+| C006 | 86 | 86 | 0 | 95 | 95 | 0 |
+| C011 | 61 | 61 | 0 | 70 | 62 | 8 |
+| **Average** | | | **0.2** | | | **1.6** |
 
 ### One prompt change and re-test
 
 - **Change:** v1 lets the model pick any 0-10 rating. v2 replaces that with fixed 0/5/10 anchors. Nothing else differs.
-- **v1 average difference between runs:** _pending_
-- **v2 average difference between runs:** _pending_
-- **Did it help?** _pending: write what you actually observe, including "no difference"_
+- **Did it help?** No. The average difference between runs rose from 0.2 to 1.6. Four of five candidates were identical across v2 runs, but C011 moved by 8 points. With coarse 0/5/10 ratings, one changed rating shifts the score a lot.
+- **Decision:** the app uses v1. This is a small sample (5 candidates, 2 runs each), and temperature 0 does not guarantee identical output.
+
+A later wording fix to the justification prompt (not calling missing skills "required") does not affect scoring and is separate from this test.
