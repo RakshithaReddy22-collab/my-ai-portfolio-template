@@ -22,6 +22,7 @@ Run again with: `pip install pytest` then `python -m pytest tests/test_app.py -v
 | 14 | Groq connection failure | Clear "could not connect" error | Pass |
 | 15 | Justification reply | Exactly 2 lines | Pass |
 | 16 | AI returns an incomplete justification | Retries once, then completes it from matched/missing skills | Pass |
+| 17 | Compare two candidates that are not in the shortlist | Both can be selected, scored and shown side by side with justifications | Pass |
 
 These verify the app's logic. They do not measure the live model's behaviour; that is section B.
 

@@ -188,7 +188,7 @@ def main():
     st.header("2. Job description")
     jd = st.text_area("Paste the job description", height=150)
     if st.session_state.get("jd") != jd:
-        for k in ["skills", "results", "cache"]:
+        for k in ["skills", "results", "cache", "notes"]:
             st.session_state.pop(k, None)
         st.session_state.jd = jd
     key = get_key()
@@ -198,6 +198,7 @@ def main():
     if st.button("Extract skills", disabled=not client):
         st.session_state.pop("results", None)
         st.session_state.pop("cache", None)
+        st.session_state.pop("notes", None)
         if not jd.strip():
             st.error("Please paste a job description first.")
         else:
@@ -224,6 +225,7 @@ def main():
     st.write(f"**{len(pool)} of {len(df)}** candidates pass the filters.")
     if pool.empty:
         st.warning("No candidates match these filters. Relax them and try again.")
+        compare(client, df, skills)
         return
 
     signature = (jd, pool.to_csv(index=False), int(top_n))
@@ -241,7 +243,7 @@ def main():
             short = (pd.DataFrame(rows)
                      .sort_values(["score", "candidate_id"], ascending=[False, True])
                      .head(int(top_n)).reset_index(drop=True))
-            notes, texts = {}, []
+            notes, texts = st.session_state.setdefault("notes", {}), []
             with st.spinner("Writing justifications..."):
                 for _, row in short.iterrows():
                     k = profile_key(row)
@@ -257,6 +259,7 @@ def main():
     saved = st.session_state.get("results")
     if not saved or saved[0] != signature:
         st.info("Click Score candidates to build the shortlist for these filters.")
+        compare(client, df, skills)
         return
     short = saved[1]
 
@@ -271,24 +274,48 @@ def main():
     b.metric("Average score", f"{short.score.mean():.1f}")
     st.download_button("Download shortlist (CSV)", view.to_csv(index=False), "shortlist.csv")
 
+    compare(client, df, skills)
+
+
+def compare(client, df, skills):
     st.header("5. Compare two candidates")
-    if len(short) < 2:
-        st.info("At least two shortlisted candidates are needed to compare.")
+    st.caption("Pick any 2 candidates from the uploaded file, shortlisted or not.")
+    if len(df) < 2:
+        st.info("At least two candidates are needed to compare.")
         return
-    ids = short.candidate_id.tolist()
+    cache = st.session_state.setdefault("cache", {})
+    notes = st.session_state.setdefault("notes", {})
+    ids = df.candidate_id.tolist()
     left, right = st.columns(2)
     first = left.selectbox("Candidate A", ids, index=0)
     second = right.selectbox("Candidate B", [x for x in ids if x != first])
-    for col, cid in [(left, first), (right, second)]:
-        r = short[short.candidate_id == cid].iloc[0]
+    rows = [df[df.candidate_id == cid].iloc[0] for cid in (first, second)]
+    keys = [profile_key(r) for r in rows]
+    if any(k not in cache or k not in notes for k in keys):
+        if st.button("Score these two candidates", disabled=client is None):
+            try:
+                with st.spinner("Scoring..."):
+                    for row, k in zip(rows, keys):
+                        if k not in cache:
+                            cache[k] = score_one(client, row, skills)
+                        if k not in notes:
+                            notes[k] = justify(client, row, cache[k])
+            except UserError as e:
+                st.error(str(e))
+    for col, r, k in zip((left, right), rows, keys):
+        res = cache.get(k)
         with col.container(border=True):
-            st.subheader(cid)
-            st.metric("Score", f"{r.score} / 100")
-            for label, value in [("Degree", r.degree), ("Experience", f"{r.experience_years:g} years"),
-                                 ("Matched skills", ", ".join(r.matched) or "None"),
-                                 ("Missing skills", ", ".join(r.missing) or "None"),
-                                 ("Projects", r.projects), ("Certifications", r.certifications),
-                                 ("Justification", r.justification.replace("\n", "  \n"))]:
+            st.subheader(r.candidate_id)
+            st.metric("Score", f"{res['score']} / 100" if res else "Not scored yet")
+            fields = [("Degree", r.degree), ("Experience", f"{r.experience_years:g} years"),
+                      ("Skills", r.skills)]
+            if res:
+                fields += [("Matched skills", ", ".join(res["matched"]) or "None"),
+                           ("Missing skills", ", ".join(res["missing"]) or "None")]
+            fields += [("Projects", r.projects), ("Certifications", r.certifications)]
+            if k in notes:
+                fields += [("Justification", notes[k].replace("\n", "  \n"))]
+            for label, value in fields:
                 st.markdown(f"**{label}**  \n{value}")
 
 

@@ -63,3 +63,20 @@ def test_16_incomplete_justification():
     f = Fake({"line1": "Has Python."})
     out = app.justify(f, df().iloc[0], {"matched": ["Python"], "missing": ["AWS"]})
     assert out == "Has Python.\nNot shown in this profile: AWS." and len(f.calls) == 2
+def test_17_compare_any_two(monkeypatch):
+    from streamlit.testing.v1 import AppTest
+    def create(**kw):
+        s = kw["messages"][0]["content"]
+        d = {"line1": "Strength.", "line2": "Gap."} if s.startswith("Explain") else OK
+        return N(choices=[N(message=N(content=json.dumps(d)))])
+    client = N(chat=N(completions=N(create=create)))
+    def page(client, path, jd):
+        import app
+        app.compare(client, app.load_csv(path), jd)
+    at = AppTest.from_function(page, args=(client, str(ROOT / "data/candidates.csv"), JD)).run()
+    at.selectbox[0].select("C040").run()
+    at.selectbox[1].select("C047").run()
+    assert [m.value for m in at.metric] == ["Not scored yet"] * 2
+    at.button[0].click().run()
+    assert not at.exception
+    assert [m.value for m in at.metric] == ["48 / 100"] * 2
