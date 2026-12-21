@@ -1,0 +1,49 @@
+candidate_id,degree,experience_years,skills,projects,certifications
+C001,B.Sc,3.0,SQL;Docker;Python;AWS,Customer churn model,none
+C002,B.Sc,2.0,Git;React,Task manager app,none
+C003,B.E.,4.0,Python;NLP;SQL,Document search tool,none
+C004,B.Tech,0.0,Docker;Spring Boot,Banking REST service,none
+C005,B.Sc,0.5,Power BI;SQL;Tableau;Excel;Statistics,Retail dashboard,Microsoft PL-300
+C006,B.Sc,5.0,Docker;AWS;Pandas;Python;SQL,Sales forecasting pipeline,none
+C007,M.Tech,4.0,Node.js;JavaScript;React;MongoDB;Git,Task manager app,none
+C008,MCA,1.0,LangChain;SQL,Support chatbot,DeepLearning.AI NLP
+C009,B.E.,5.0,REST APIs;Spring Boot,Banking REST service,Oracle Java SE
+C010,B.E.,0.5,Excel;Tableau;Power BI;SQL,Survey analysis,Microsoft PL-300
+C011,MCA,7.0,SQL;Pandas;AWS;Docker,Customer churn model,none
+C012,B.E.,1.0,Git;Node.js;JavaScript;MongoDB;React,E-commerce web app,none
+C013,M.Tech,1.0,Python;SQL;LangChain,Support chatbot,none
+C014,MCA,1.0,MySQL;Docker,Banking REST service,Oracle Java SE
+C015,MCA,7.0,SQL;Statistics;Tableau;Power BI;Excel,Survey analysis,none
+C016,MCA,0.0,Pandas;Docker;AWS;Python,Customer churn model,none
+C017,B.Tech,0.0,React;Node.js,Task manager app,Meta Front-End Developer
+C018,B.E.,2.0,LangChain;Python;PyTorch;NLP;SQL,Document search tool,none
+C019,MCA,0.5,Spring Boot;MySQL;Docker;REST APIs;Java,Banking REST service,Oracle Java SE
+C020,B.Tech,0.0,Tableau;Power BI,Survey analysis,Microsoft PL-300
+C021,M.Tech,2.0,Pandas;Docker;AWS;Python,Sales forecasting pipeline,none
+C022,MCA,2.0,MongoDB;Node.js,Task manager app,Meta Front-End Developer
+C023,M.Tech,1.0,PyTorch;SQL,Support chatbot,none
+C024,M.Tech,1.0,Spring Boot;REST APIs,Inventory system,none
+C025,B.E.,0.0,Tableau;Power BI;Statistics;Excel,Retail dashboard,Microsoft PL-300
+C026,M.Tech,4.0,SQL;Docker;AWS;Python,Sales forecasting pipeline,none
+C027,B.E.,7.0,Git;React;MongoDB;Node.js;JavaScript,E-commerce web app,none
+C028,MCA,5.0,Python;SQL;PyTorch;NLP;LangChain,Support chatbot,none
+C029,B.Sc,4.0,Spring Boot;Docker;REST APIs;Java,Banking REST service,none
+C030,B.Sc,0.0,SQL;Statistics;Power BI;Tableau;Excel,Survey analysis,Microsoft PL-300
+C031,B.E.,3.0,AWS;Docker,Customer churn model,none
+C032,MCA,3.0,MongoDB;Git;React;Node.js,Task manager app,Meta Front-End Developer
+C033,B.E.,2.0,Python;PyTorch;LangChain;SQL,Document search tool,none
+C034,B.E.,3.0,Java;MySQL;Docker,Banking REST service,Oracle Java SE
+C035,B.E.,1.0,SQL;Power BI;Excel,Survey analysis,Microsoft PL-300
+C036,MCA,0.5,Docker;SQL;AWS;Python,Sales forecasting pipeline,AWS Cloud Practitioner
+C037,B.Sc,7.0,MongoDB;Node.js;Git;React,Task manager app,Meta Front-End Developer
+C038,M.Tech,0.0,LangChain;PyTorch;SQL,Support chatbot,none
+C039,MCA,5.0,Java;Spring Boot;REST APIs;Docker,Banking REST service,Oracle Java SE
+C040,B.Sc,0.5,Excel;Power BI,Retail dashboard,Microsoft PL-300
+C041,MCA,0.0,AWS;Docker;Pandas,Sales forecasting pipeline,none
+C042,M.Tech,5.0,React;MongoDB;JavaScript;Git,E-commerce web app,none
+C043,B.E.,3.0,LangChain;NLP,Document search tool,DeepLearning.AI NLP
+C044,B.E.,2.0,REST APIs;Docker,Inventory system,none
+C045,M.Tech,4.0,Tableau;SQL;Excel;Power BI;Statistics,Retail dashboard,none
+C046,B.Sc,3.0,AWS;Docker;Pandas,Customer churn model,none
+C047,M.Tech,5.0,JavaScript;MongoDB,E-commerce web app,none
+C048,B.Sc,3.0,SQL;Docker;Python;AWS,Customer churn model,none
