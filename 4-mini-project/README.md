@@ -49,4 +49,4 @@ Result: **the change did not help.** Across 5 candidates scored twice, the avera
 - Identical profiles reuse the same score. Repeat-run stability is tested with `tests/live_check.py`.
 
 ## Live app link
-https://my-ai-portfolio-template-m8mcx44lmcfwlxymez8z6n.streamlit.app/
+https://my-ai-portfolio-template-dk2xhz8chjpmrpxefxs6da.streamlit.app/
