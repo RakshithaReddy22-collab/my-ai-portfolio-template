@@ -1,4 +1,3 @@
-
 # Prompt 01: Advanced English learning roadmap
 
 **Task:** i want learn advanced english
@@ -20,18 +19,19 @@ FORMAT / AUDIENCE / TONE: json csv EXCEL
 ## Scores (1 to 5)
 | Tool    | Version | Relevance | Format | Tone | Accuracy |
 |---------|---------|-----------|--------|------|----------|
-| ChatGPT |before   |   3       |  2.5   | 2.5  |   3      |
-| ChatGPT | after   |   4.5     |  5     | 4.5  |   4.5    |
-| Gemini  | before  |   3       |  2.5   | 3    |   2.5    |
-| Gemini  | after   |   4.5     |  5     | 5    |   4.5    |
-| Claude  | before  |   3       |  4     | 3.5  |   3.5    |
-| Claude  | after   |   4.5     |  5     | 4.5  |   4.5    |
-| Copilot | before  |   3.5     | 3.5    | 3.5  |   3.5    |
-| Copilot | after   |   4.5     |  4.5   | 4.5  |   4.5    |
+| ChatGPT | before  | 3         | 2.5    | 2.5  | 3        |
+| ChatGPT | after   | 4.5       | 5      | 4.5  | 4.5      |
+| Gemini  | before  | 3         | 2.5    | 3    | 2.5      |
+| Gemini  | after   | 4.5       | 5      | 5    | 4.5      |
+| Claude  | before  | 3         | 4      | 3.5  | 3.5      |
+| Claude  | after   | 4.5       | 5      | 4.5  | 4.5      |
+| Copilot | before  | 3.5       | 3.5    | 3.5  | 3.5      |
+| Copilot | after   | 4.5       | 4.5    | 4.5  | 4.5      |
 
 ## Failure observed
 - Responses could be too general and not properly structured.
 - No clear instructions were given to avoid rushing the learning process.
+
 ## Change made
 - Added a specific role of an experienced English trainer.
 - Clearly defined the task.
@@ -41,9 +41,7 @@ FORMAT / AUDIENCE / TONE: json csv EXCEL
 The improved prompt scored higher on every tool. For example, the ChatGPT average went from 2.75 to 4.6.
 
 ## Honest conclusion
-- The improved prompt produced better results across all four AI tools. Adding ROLE, TASK, CONTEXT, INSTRUCTIONS and FORMAT made the requirements clearer and reduced ambiguity. However, the scores are subjective evaluations, not scientifically measured accuracy results.
-
-  
+The improved prompt produced better results across all four AI tools. Adding ROLE, TASK, CONTEXT, INSTRUCTIONS and FORMAT made the requirements clearer and reduced ambiguity. However, the scores are subjective evaluations, not scientifically measured accuracy results.
 
 ---
 
@@ -66,12 +64,12 @@ FORMAT / AUDIENCE / TONE: One-line summary, then 5 bullet points. Simple words.
 ```
 
 ## Scores (1 to 5)
-| Tool | Version | Relevance | Format | Tone | Accuracy |
-|------|---------|-----------|--------|------|----------|
-| ChatGPT | before |   2     |   3    | 2    | 2        |
-| ChatGPT | after |   4      | 4.5    | 4.5  | 4.5      |
-| Gemini | before | 2        | 2      | 2    | 2        |
-| Gemini | after | 4         | 4.5    | 4.5  |  4.5      |
+| Tool    | Version | Relevance | Format | Tone | Accuracy |
+|---------|---------|-----------|--------|------|----------|
+| ChatGPT | before  | 2         | 3      | 2    | 2        |
+| ChatGPT | after   | 4         | 4.5    | 4.5  | 4.5      |
+| Gemini  | before  | 2         | 2      | 2    | 2        |
+| Gemini  | after   | 4         | 4.5    | 4.5  | 4.5      |
 
 ## Failure observed
 The weak prompt gave a general summary with no fixed structure and no word limit. It scored low on relevance, tone and accuracy (about 2 out of 5 on both tools).
@@ -84,6 +82,7 @@ The improved prompt followed the format and was more accurate. The average score
 
 ## Honest conclusion
 The improved prompt worked better on both tools. The scores are my own judgement, not a scientific measurement, and the result can change with a different article.
+
 ---
 
 # Prompt 03: Fix a Python error
@@ -105,12 +104,12 @@ FORMAT / AUDIENCE / TONE: Cause, fixed code in a code block, then one tip to avo
 ```
 
 ## Scores (1 to 5)
-| Tool | Version | Relevance | Format | Tone | Accuracy |
-|------|---------|-----------|--------|------|----------|
-| ChatGPT | before |  2.5   | 2       | 2    |  2       |
-| ChatGPT | after | 4       | 4.5     | 4.5  | 4.5      |
-| Gemini | before | 2       | 2       | 2    | 2        |
-| Gemini | after | 4.5      | 5       | 4.5  | 5        |
+| Tool    | Version | Relevance | Format | Tone | Accuracy |
+|---------|---------|-----------|--------|------|----------|
+| ChatGPT | before  | 2.5       | 2      | 2    | 2        |
+| ChatGPT | after   | 4         | 4.5    | 4.5  | 4.5      |
+| Gemini  | before  | 2         | 2      | 2    | 2        |
+| Gemini  | after   | 4.5       | 5      | 4.5  | 5        |
 
 ## Failure observed
 The weak prompt gave a vague answer. It did not explain the cause of the error clearly, and it scored about 2 out of 5 on both tools.
@@ -123,6 +122,7 @@ The improved prompt gave a clearer cause, a fixed code block and a tip. The aver
 
 ## Honest conclusion
 The improved prompt worked better on both tools, and Gemini scored slightly higher. The scores are my own judgement, and the result depends on the code and error I pasted.
+
 ---
 
 # Prompt 04: Email to my professor
@@ -144,12 +144,12 @@ FORMAT / AUDIENCE / TONE: Subject line, short body, signature. Audience is my pr
 ```
 
 ## Scores (1 to 5)
-| Tool | Version | Relevance | Format | Tone | Accuracy |
-|------|---------|-----------|--------|------|----------|
-| ChatGPT | before | 2      |  2      | 2    |2         |
-| ChatGPT | after | 4.5     | 4.5     | 4.5  | 4.5      |
-| Gemini | before | 2        | 2      | 2    | 2        |
-| Gemini | after | 4.5       | 5      | 4.5  | 4.5      |
+| Tool    | Version | Relevance | Format | Tone | Accuracy |
+|---------|---------|-----------|--------|------|----------|
+| ChatGPT | before  | 2         | 2      | 2    | 2        |
+| ChatGPT | after   | 4.5       | 4.5    | 4.5  | 4.5      |
+| Gemini  | before  | 2         | 2      | 2    | 2        |
+| Gemini  | after   | 4.5       | 5      | 4.5  | 4.5      |
 
 ## Failure observed
 The weak prompt gave a general email with no clear structure or subject line, and it scored about 2 out of 5 on both tools.
@@ -162,6 +162,7 @@ The improved prompt gave a short, formal email with a subject line. The average 
 
 ## Honest conclusion
 The improved prompt worked better on both tools. I still have to replace the link placeholders and check the details before sending the email.
+
 ---
 
 # Prompt 05: Explain my project in an interview
@@ -183,12 +184,12 @@ FORMAT / AUDIENCE / TONE: 5 short points, then 3 likely follow-up questions. Aud
 ```
 
 ## Scores (1 to 5)
-| Tool | Version | Relevance | Format | Tone | Accuracy |
-|------|---------|-----------|--------|------|----------|
-| ChatGPT | before |  2      | 2      |  2   | 2        |
-| ChatGPT | after | 4.5      | 4.5    | 4.5  | 4.5      |
-| Gemini | before | 2.5      | 3      | 2.4  | 2.3      |
-| Gemini | after | 4.5       | 4.5    | 4.5  | 4.5      |
+| Tool    | Version | Relevance | Format | Tone | Accuracy |
+|---------|---------|-----------|--------|------|----------|
+| ChatGPT | before  | 2         | 2      | 2    | 2        |
+| ChatGPT | after   | 4.5       | 4.5    | 4.5  | 4.5      |
+| Gemini  | before  | 2.5       | 3      | 2.4  | 2.3      |
+| Gemini  | after   | 4.5       | 4.5    | 4.5  | 4.5      |
 
 ## Failure observed
 The weak prompt gave general interview advice and did not use my project details. ChatGPT scored 2.0 on average and Gemini 2.55.
